@@ -1,0 +1,35 @@
+{
+  "name": "planeta-martin",
+  "version": "1.0.0",
+  "description": "Planéta Martin – Martinov vlastný digitálny svet",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "build:single": "tsc -p . && SINGLE=1 vite build --outDir dist-single"
+  },
+  "dependencies": {
+    "d3-geo": "^3.1.2",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.84.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^7.0.2",
+    "vite": "^5.4.21",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "type": "module",
+  "private": true
+}

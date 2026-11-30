@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  VOICE: tichá vesmírna noc, sebavedomý herný produkt – nie detský cirkus.
+  IDEA: Martinova vlastná planéta; každý mesiac na obežnej dráhe je jeden jeho svet.
+  PICTURE: veľká ručne kreslená planéta s mesiacmi, každý svet má svoju scénu.
+  COLOUR: hlboký vesmír #060914, polárna žiara #3FF0C9, slnečná oranžová #FF8A3D, + farba každého sveta.
+  TYPE: Unbounded (titulky) + Lexend (čítanie – navrhnutý pre ľahké čítanie).
+*/
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body {
+  @apply bg-void text-ice font-sans antialiased;
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+* { min-width: 0; }
+::selection { background: rgba(63, 240, 201, 0.35); }
+
+h1, h2, h3 { @apply font-display; text-wrap: balance; letter-spacing: -0.01em; }
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-line bg-hull/70 backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .panel-soft { @apply rounded-2xl border border-line bg-white/[0.03]; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 font-semibold transition
+      min-h-[48px] select-none active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-aurora/50
+      disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-primary { @apply btn bg-aurora text-void hover:brightness-110; }
+  .btn-warm { @apply btn bg-solar text-void hover:brightness-110; }
+  .btn-ghost { @apply btn border border-line bg-white/[0.04] text-ice hover:bg-white/[0.09]; }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white/[0.05] px-3 py-1 text-sm font-medium;
+  }
+  .pill {
+    @apply inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition
+      border border-transparent text-mist hover:text-ice focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-aurora/40;
+  }
+  .pill[aria-pressed='true'], .pill[aria-selected='true'] { @apply bg-white/10 text-ice border-line; }
+  .input {
+    @apply w-full rounded-2xl border border-line bg-void/60 px-4 py-3 text-[16px] text-ice placeholder:text-mist/60
+      focus:outline-none focus:ring-4 focus:ring-aurora/30 focus:border-aurora/60;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-mist; }
+  .demo-tag {
+    @apply inline-flex items-center rounded-md bg-nova/90 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-void;
+  }
+  .eyebrow { @apply text-sm font-semibold text-mist; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.snap-row { overflow-x: auto; scroll-snap-type: x mandatory; }
+.snap-row > * { scroll-snap-align: start; }
+
+@keyframes twinkle { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+@keyframes spin-slow { to { transform: rotate(360deg) } }
+@keyframes shimmer { 0% { transform: translateX(-120%) } 100% { transform: translateX(220%) } }
+@keyframes pulse-ring { 0% { transform: scale(.8); opacity: .8 } 100% { transform: scale(2.2); opacity: 0 } }
+.animate-floaty { animation: floaty 6s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 120s linear infinite; }
+.crystal-glint { animation: twinkle 2.4s ease-in-out infinite; }
+
+.orbit { position: absolute; border-radius: 9999px; border: 1px dashed rgba(170,185,255,0.16); }
+.orbit-rot { position: absolute; inset: 0; animation: spin-slow linear infinite; }
+.orbit-paused .orbit-rot { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
